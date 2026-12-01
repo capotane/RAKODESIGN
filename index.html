@@ -654,12 +654,14 @@ a[href^="mailto:"] {
             }
         }
 
-        projectsVideo.addEventListener('ended', () => {
-            document.body.classList.add('projects-fading');
-            projectEndTimer = window.setTimeout(() => {
-                document.body.classList.add('project-ended');
-            }, 2000);
-        });
+projectsVideo.addEventListener('ended', () => {
+    document.body.classList.add('projects-fading');
+    if (window.innerWidth > 900) {
+        projectEndTimer = window.setTimeout(() => {
+            document.body.classList.add('project-ended');
+        }, 2000);
+    }
+});
 
         function showView(viewId, animate = true) {
             const nextView = document.getElementById(viewId);
